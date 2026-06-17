@@ -1,41 +1,28 @@
 from telethon import TelegramClient
 import asyncio
 
+# Your API credentials
 api_id = 34400607
 api_hash = "1ff44b1544a52887219fdc3e0bd4020f"
 
-target_group = "Felix_bhai1"
-
-target_bot = "@KazumiRpgBot"
-
-delay = 1
+# Group username
+GROUP = "+3sW8NQ6d9FVlNTY1"
 
 client = TelegramClient("session", api_id, api_hash)
 
-async def main():
-    users = []
-
-    print("Collecting users...")
-
-    async for user in client.iter_participants(target_group):
-        if user.username:
-            users.append(user.username)
-
-    print(f"Collected {len(users)} users")
-
+async def auto_send():
     while True:
-        for username in users:
-            try:
-                command = f"/kill @{username}"
+        try:
+            await client.send_message(GROUP, "/kill @DestroyerX10")
+            await client.send_message(GROUP, "/revive @DestroyerX10")
 
-                await client.send_message(target_bot, command)
+            print("Commands sent successfully")
 
-                print("Sent:", command)
+        except Exception as e:
+            print("Error:", e)
 
-                await asyncio.sleep(delay)
-
-            except Exception as e:
-                print("Error:", e)
+        # 5 minutes
+        await asyncio.sleep(300)
 
 with client:
-    client.loop.run_until_complete(main())
+    client.loop.run_until_complete(auto_send())
